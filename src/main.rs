@@ -7,5 +7,8 @@ fn main() {
     let values = least_to_most_common_values(ids);
     let most_common = values.last_chunk::<3>().unwrap();
     let product: u32 = most_common.iter().product();
-    println!("product: {}", product);
+    println!("product of MOST common: {}", product);
+    let least_common = values.first_chunk::<3>().unwrap();
+    let product: u32 = least_common.iter().product();
+    println!("product of LEAST common: {}", product);
 }
