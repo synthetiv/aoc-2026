@@ -7,25 +7,19 @@ pub fn parse_tree_rows(input: &str) -> Vec<Vec<bool>> {
 }
 
 pub fn count_squares(rows: Vec<Vec<bool>>) -> usize {
-    rows[0..(rows.len() - 1)]
-        .iter()
-        .enumerate()
-        .map(|(y1, row)| {
-            row[0..(row.len() - 1)]
-                .iter()
-                .enumerate()
-                .filter(|&(_, &tree)| tree)
-                .map(|(x1, _)| {
-                    ((x1 + 1)..row.len())
-                        .filter(|&x2| {
-                            let y2 = y1 + (x2 - x1);
-                            y2 < rows.len() && row[x2] && rows[y2][x1] && rows[y2][x2]
-                        })
-                        .count()
-                })
-                .sum::<usize>()
+    let height = rows.len();
+    let ys = 0..(height - 1);
+    ys.map(|y| {
+        let width = rows[y].len();
+        let xs = 0..(width - 1);
+        xs.map(|x| {
+            let ws = 1..((width - x).min(height - y));
+            ws.filter(|w| rows[y][x] && rows[y + w][x] && rows[y][x + w] && rows[y + w][x + w])
+                .count()
         })
-        .sum()
+        .sum::<usize>()
+    })
+    .sum()
 }
 
 pub fn solve() {
