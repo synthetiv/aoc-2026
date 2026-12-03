@@ -49,7 +49,7 @@ mod tests {
     }
 
     #[test]
-    fn one_square() {
+    fn one_square_01() {
         check_square_count(
             "
             #...#
@@ -60,6 +60,10 @@ mod tests {
             ",
             1,
         );
+    }
+
+    #[test]
+    fn one_square_02() {
         check_square_count(
             "
             .#..#
@@ -70,6 +74,10 @@ mod tests {
             ",
             1,
         );
+    }
+
+    #[test]
+    fn one_square_03() {
         check_square_count(
             "
             .....
@@ -80,6 +88,10 @@ mod tests {
             ",
             1,
         );
+    }
+
+    #[test]
+    fn one_square_04() {
         check_square_count(
             "
             #.###
@@ -93,7 +105,7 @@ mod tests {
     }
 
     #[test]
-    fn two_squares() {
+    fn two_squares_01() {
         check_square_count(
             "
             #..#
@@ -103,6 +115,10 @@ mod tests {
             ",
             2,
         );
+    }
+
+    #[test]
+    fn two_squares_02() {
         check_square_count(
             "
             #...#
@@ -113,6 +129,10 @@ mod tests {
             ",
             2,
         );
+    }
+
+    #[test]
+    fn two_squares_03() {
         check_square_count(
             "
             #...#..
@@ -125,6 +145,10 @@ mod tests {
             ",
             2,
         );
+    }
+
+    #[test]
+    fn two_squares_04() {
         check_square_count(
             "
             .##..
@@ -138,7 +162,7 @@ mod tests {
     }
 
     #[test]
-    fn more_squares() {
+    fn five_squares() {
         check_square_count(
             "
             #.#.#
@@ -149,6 +173,10 @@ mod tests {
             ",
             5,
         );
+    }
+
+    #[test]
+    fn thirty_squares() {
         check_square_count(
             "
             #####
