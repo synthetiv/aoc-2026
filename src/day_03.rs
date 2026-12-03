@@ -6,7 +6,7 @@ pub fn parse_tree_rows(input: &str) -> Vec<Vec<bool>> {
         .collect()
 }
 
-pub fn count_squares(rows: Vec<Vec<bool>>) -> usize {
+pub fn count_squares(rows: &[Vec<bool>]) -> usize {
     let height = rows.len();
     let ys = 0..(height - 1);
     ys.map(|y| {
@@ -27,7 +27,7 @@ pub fn count_squares(rows: Vec<Vec<bool>>) -> usize {
     .sum()
 }
 
-pub fn count_rotated_squares(rows: Vec<Vec<bool>>) -> usize {
+pub fn count_rotated_squares(rows: &[Vec<bool>]) -> usize {
     let height = rows.len();
     let ys = 0..(height - 1);
     ys.map(|y| {
@@ -55,8 +55,12 @@ pub fn count_rotated_squares(rows: Vec<Vec<bool>>) -> usize {
 pub fn solve() {
     let input = std::fs::read_to_string("input/day_03.txt").unwrap();
     let rows = parse_tree_rows(&input);
-    let squares = count_squares(rows);
+
+    let squares = count_squares(&rows);
     println!("{squares} squares found");
+
+    let rotated_squares = count_rotated_squares(&rows);
+    println!("{rotated_squares} squares found including rotations");
 }
 
 #[cfg(test)]
@@ -65,12 +69,12 @@ mod tests {
 
     fn check_square_count(input: &str, count: usize) {
         let rows = parse_tree_rows(input);
-        assert_eq!(count_squares(rows), count);
+        assert_eq!(count_squares(&rows), count);
     }
 
     fn check_rotated_square_count(input: &str, count: usize) {
         let rows = parse_tree_rows(input);
-        assert_eq!(count_rotated_squares(rows), count);
+        assert_eq!(count_rotated_squares(&rows), count);
     }
 
     #[test]
