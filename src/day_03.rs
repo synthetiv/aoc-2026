@@ -1,36 +1,25 @@
-pub fn parse_tree_rows(input: &str) -> Vec<Vec<usize>> {
+pub fn parse_tree_rows(input: &str) -> Vec<Vec<bool>> {
     input
         .trim()
         .lines()
-        .enumerate()
-        .map(|(y, l)| {
-            l.trim()
-                .chars()
-                .enumerate()
-                .filter_map(|(x, c)| match c {
-                    '#' => Some(x),
-                    '.' => None,
-                    c => panic!("unrecognized character in input: {c}"),
-                })
-                .collect()
-        })
+        .map(|l| l.trim().chars().map(|c| c == '#').collect())
         .collect()
 }
 
-pub fn count_squares(rows: Vec<Vec<usize>>) -> usize {
-    rows.iter()
+pub fn count_squares(rows: Vec<Vec<bool>>) -> usize {
+    rows[0..(rows.len() - 1)]
+        .iter()
         .enumerate()
-        .take(rows.len().saturating_sub(1))
         .map(|(y1, row)| {
-            row.iter()
+            row[0..(row.len() - 1)]
+                .iter()
                 .enumerate()
-                .take(row.len().saturating_sub(1))
-                .map(|(i, x1)| {
-                    row[(i + 1)..]
-                        .iter()
+                .filter(|&(_, &tree)| tree)
+                .map(|(x1, _)| {
+                    ((x1 + 1)..row.len())
                         .filter(|&x2| {
                             let y2 = y1 + (x2 - x1);
-                            y2 < rows.len() && rows[y2].contains(x1) && rows[y2].contains(x2)
+                            y2 < rows.len() && row[x2] && rows[y2][x1] && rows[y2][x2]
                         })
                         .count()
                 })
