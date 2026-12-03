@@ -28,6 +28,13 @@ pub fn count_squares(rows: Vec<Vec<bool>>) -> usize {
         .sum()
 }
 
+pub fn solve() {
+    let input = std::fs::read_to_string("input/day_03.txt").unwrap();
+    let rows = parse_tree_rows(&input);
+    let squares = count_squares(rows);
+    println!("{squares} squares found");
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
