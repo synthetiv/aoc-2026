@@ -48,7 +48,11 @@ pub fn solve() {
         .lines()
         .map(|l| find_barcode_pattern_length(parse_barcode(l)))
         .sum::<usize>();
-    println!("total instructions needed for all barcodes: {total_instructions}");
+    println!("total instructions needed for all (short) barcodes: {total_instructions}");
+
+    let very_long_barcode = input.trim().lines().collect::<Vec<_>>().join("");
+    let very_long_pattern_length = find_barcode_pattern_length(parse_barcode(&very_long_barcode));
+    println!("{very_long_pattern_length} instructions needed for the big barcode");
 }
 
 #[cfg(test)]
