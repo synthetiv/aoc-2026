@@ -38,7 +38,7 @@ pub fn find_barcode_pattern_length(barcode: Vec<Option<Color>>) -> usize {
                 })
             })
         })
-        .unwrap_or(barcode_len)
+        .unwrap()
 }
 
 pub fn solve() {
